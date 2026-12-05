@@ -1,15 +1,27 @@
 {
   "domain": "ukraine_energy",
   "name": "Ukraine Energy",
-  "after_dependencies": ["frontend"],
-  "codeowners": ["@oleksandr1811"],
+  "after_dependencies": [
+    "frontend"
+  ],
+  "categories": [
+    "energy",
+    "weather_alerts.public_warnings"
+  ],
+  "codeowners": [
+    "@oleksandr1811"
+  ],
   "config_flow": true,
-  "dependencies": ["http"],
+  "dependencies": [
+    "http"
+  ],
   "documentation": "https://github.com/oleksandr1811/ukraine-energy-ha",
   "integration_type": "hub",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/oleksandr1811/ukraine-energy-ha/issues",
-  "loggers": ["custom_components.ukraine_energy"],
+  "loggers": [
+    "custom_components.ukraine_energy"
+  ],
   "requirements": [],
   "version": "1.0.0"
 }
