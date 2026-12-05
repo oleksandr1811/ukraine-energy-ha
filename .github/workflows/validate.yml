@@ -25,6 +25,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Brand images ship inside the integration (custom_components/ukraine_energy/brand),
-          # supported by Home Assistant 2026.3+, instead of the central brands repository.
-          ignore: brands

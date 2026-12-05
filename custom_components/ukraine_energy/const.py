@@ -11,7 +11,7 @@ from homeassistant.const import __version__ as HA_VERSION
 DOMAIN: Final = "ukraine_energy"
 NAME: Final = "Ukraine Energy"
 # Keep in sync with manifest.json (a test enforces it).
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 # The API base URL can be overridden for local development and end-to-end tests
 # (e.g. against a fake server). Regular users never need to set this.

@@ -1,6 +1,6 @@
 [project]
 name = "ukraine-energy-ha"
-version = "1.0.0"
+version = "1.0.1"
 description = "Ukraine Energy: power outage schedules for every region of Ukraine in Home Assistant"
 requires-python = ">=3.13"
 

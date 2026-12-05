@@ -6,7 +6,7 @@
  */
 (() => {
   const CARD_TYPE = "ukraine-energy-card";
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
   const KYIV = "Europe/Kyiv";
   const DAY_MIN = 1440;
 
