@@ -1,0 +1,21 @@
+# Secrets — never commit API keys
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Tools
+.playwright-mcp/
+.idea/
+.vscode/
+.DS_Store

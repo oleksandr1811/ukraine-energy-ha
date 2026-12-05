@@ -1,0 +1,59 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "default": "mdi:cloud-check-outline",
+        "state": {
+          "off": "mdi:cloud-off-outline"
+        }
+      }
+    },
+    "calendar": {
+      "outages": {
+        "default": "mdi:calendar-alert"
+      }
+    },
+    "event": {
+      "schedule_update": {
+        "default": "mdi:calendar-sync",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "published": "mdi:calendar-plus",
+              "changed": "mdi:calendar-edit"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "electricity": {
+        "default": "mdi:transmission-tower",
+        "state": {
+          "power_on": "mdi:lightbulb-on",
+          "outage": "mdi:lightbulb-off-outline",
+          "possible_outage": "mdi:lightbulb-question-outline",
+          "emergency": "mdi:transmission-tower-off"
+        }
+      },
+      "next_outage": {
+        "default": "mdi:flash-off-outline"
+      },
+      "power_on": {
+        "default": "mdi:flash-outline"
+      },
+      "next_possible_outage": {
+        "default": "mdi:flash-alert-outline"
+      },
+      "outage_today": {
+        "default": "mdi:timer-sand"
+      },
+      "outage_tomorrow": {
+        "default": "mdi:calendar-clock"
+      },
+      "schedule_updated": {
+        "default": "mdi:update"
+      }
+    }
+  }
+}

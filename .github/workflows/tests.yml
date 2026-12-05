@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: pip install ruff==0.17.6
+      - run: ruff check custom_components tests
+      - run: ruff format --check custom_components tests
+      - run: node --check custom_components/ukraine_energy/frontend/ukraine-energy-card.js
+
+  tests:
+    name: Tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest supported Home Assistant (hacs.json "homeassistant").
+          - name: HA 2025.2
+            python: "3.13"
+            requirement: pytest-homeassistant-custom-component==0.13.215
+          - name: HA 2026.10
+            python: "3.14"
+            requirement: -r requirements_test.txt
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ${{ matrix.requirement }}
+      - run: pytest -q

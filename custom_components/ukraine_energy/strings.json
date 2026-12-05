@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ukraine Energy ⚡ — графіки відключень світла",
+        "description": "Графіки для **всіх областей України** від Telegram-бота «Твій Електрик» ([@tviy_elektrik_bot]({bot_url})): точні дані, стабільне API і жодних парсерів сайтів, які ламаються, тож інтеграцію не треба постійно оновлювати.\n\n**Перед тим як вставити ключ:**\n1. Відкрийте бота [@tviy_elektrik_bot]({bot_url}).\n2. Додайте міста й черги, які хочете відстежувати (📋 Мої черги). У Home Assistant будуть доступні **лише ці черги**.\n3. Створіть ключ: ⚙️ Налаштування → 👨‍💻 Для розробників → 🔑 Створити ключ.\n4. Скопіюйте ключ і вставте його нижче.",
+        "data": {
+          "api_key": "API-ключ"
+        },
+        "data_description": {
+          "api_key": "Ключ має вигляд te_… Бот показує його лише один раз; новий ключ одразу вимикає старий."
+        }
+      },
+      "confirm": {
+        "title": "Усе готово ✅",
+        "description": "Тариф API: **{plan}**\n\nЗнайдені черги:\n{queues}\n\nЧерги, які ви згодом додасте в боті, з'являться в Home Assistant автоматично, а видалені зникнуть. Натисніть «Надіслати», щоб завершити."
+      },
+      "reauth_confirm": {
+        "title": "Enter the new API key",
+        "description": "The API key was rejected — most likely a new key was created in the bot, which disables the old one. Get the key in [@tviy_elektrik_bot]({bot_url}): ⚙️ Settings → 👨‍💻 For developers → 🔑 Create key.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Looks like te_… The bot shows a key only once."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the API key",
+        "description": "Paste a new key from [@tviy_elektrik_bot]({bot_url}) (⚙️ Settings → 👨‍💻 For developers). It must belong to the same Telegram account.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Looks like te_… The bot shows a key only once."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ключ не підходить. Перевірте його або створіть новий у боті: ⚙️ Налаштування → 👨‍💻 Для розробників → 🔑 Створити ключ.",
+      "cannot_connect": "Не вдалося з'єднатися з сервером «Твій Електрик». Перевірте інтернет і спробуйте ще раз.",
+      "no_queues": "У боті ще немає черг для відстеження. Додайте хоча б одну чергу в @tviy_elektrik_bot (📋 Мої черги) і спробуйте ще раз.",
+      "banned": "Доступ до API для цього облікового запису заблоковано. Деталі — у боті @tviy_elektrik_bot.",
+      "unknown": "Неочікувана помилка. Спробуйте ще раз трохи згодом."
+    },
+    "abort": {
+      "already_configured": "Цей обліковий запис «Твій Електрик» уже додано. Ключ оновлено.",
+      "reauth_successful": "The new key works. Schedules are flowing again.",
+      "reconfigure_successful": "The API key was updated.",
+      "wrong_account": "This key belongs to a different Telegram account. Use a key of the account that was set up originally, or add a new integration entry."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    },
+    "calendar": {
+      "outages": {
+        "name": "Outages"
+      }
+    },
+    "event": {
+      "schedule_update": {
+        "name": "Schedule update",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "published": "Schedule published",
+              "changed": "Schedule changed"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "electricity": {
+        "name": "Electricity",
+        "state": {
+          "power_on": "Power on",
+          "outage": "Outage",
+          "possible_outage": "Possible outage",
+          "emergency": "Emergency outages"
+        }
+      },
+      "next_outage": {
+        "name": "Next outage"
+      },
+      "power_on": {
+        "name": "Power back on"
+      },
+      "next_possible_outage": {
+        "name": "Next possible outage"
+      },
+      "outage_today": {
+        "name": "Outage time today"
+      },
+      "outage_tomorrow": {
+        "name": "Outage time tomorrow"
+      },
+      "schedule_updated": {
+        "name": "Schedule updated"
+      }
+    }
+  },
+  "issues": {
+    "api_banned": {
+      "title": "Ukraine Energy: API access is paused",
+      "description": "The Tviy Elektryk API paused this key until {until} because of too many reconnects. Home Assistant reconnects automatically after that — no action is needed. If you use the same key in other apps or scripts, stop them from reconnecting in a loop. Details are in {bot}."
+    },
+    "account_banned": {
+      "title": "Ukraine Energy: account is blocked",
+      "description": "The Tviy Elektryk account linked to this key is blocked, so schedules cannot be received. Contact support in {bot} (⚙️ Settings → 💬 Support). Home Assistant checks again every few hours."
+    },
+    "session_busy": {
+      "title": "Ukraine Energy: the live connection is used by another app",
+      "description": "Your API plan allows {limit} live connection(s) at a time, and all of them are taken — for example by another Home Assistant instance or your own script using the same key. Home Assistant keeps the last known schedules and retries with long pauses. Close the other connection, or get Premium in {bot} for up to 3 connections."
+    },
+    "no_queues": {
+      "title": "Ukraine Energy: no queues to follow",
+      "description": "Your Tviy Elektryk account has no queues. Add the cities and queues you want in {bot} (📋 My queues); they appear in Home Assistant automatically."
+    }
+  }
+}
