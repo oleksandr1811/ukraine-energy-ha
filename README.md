@@ -209,6 +209,6 @@ pytest
 
 ## License
 
-[The Unlicense](LICENSE) — public domain. Use it, copy it, change it, sell it; no strings attached.
+[MIT](LICENSE) — free to use, copy, modify and sell; just keep the copyright notice.
 
 Not affiliated with any power company, DTEK, Ukrzaliznytsia or Home Assistant.

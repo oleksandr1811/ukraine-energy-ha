@@ -1,8 +1,9 @@
 [project]
 name = "ukraine-energy-ha"
-version = "1.0.1"
+version = "1.0.3"
 description = "Ukraine Energy: power outage schedules for every region of Ukraine in Home Assistant"
 requires-python = ">=3.13"
+license = "MIT"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
